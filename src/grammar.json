@@ -1208,5 +1208,6 @@
   "inline": [],
   "supertypes": [
     "expression"
-  ]
+  ],
+  "reserved": {}
 }
