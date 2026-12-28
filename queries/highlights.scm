@@ -57,9 +57,16 @@
   "string"
 ] @type.builtin
 
-[ "(" ")" ] @punctuation.bracket
+[
+  "("
+  ")"
+] @punctuation.bracket
 
-(macro_variable ["$(" ")"] @punctuation.special)
+(macro_variable
+  [
+    "$("
+    ")"
+  ] @punctuation.special)
 
 (symbol) @variable
 
@@ -69,19 +76,36 @@
   (text)
 ] @string
 
-(config name: (name (symbol) @constant))
-(configdefault name: (name (symbol) @constant))
-(menuconfig name: (name (symbol) @constant))
-(choice name: (name (symbol) @constant))
+(config
+  name: (name
+    (symbol) @constant))
+
+(configdefault
+  name: (name
+    (symbol) @constant))
+
+(menuconfig
+  name: (name
+    (symbol) @constant))
+
+(choice
+  name: (name
+    (symbol) @constant))
 
 ((symbol) @constant
   (#lua-match? @constant "[A-Z0-9]+"))
 
-(mainmenu name: (string) @text.title)
-(comment_entry name: (string) @text.title)
-(menu name: (string) @text.title)
+(mainmenu
+  name: (string) @text.title)
 
-(source (string) @text.uri @string.special)
+(comment_entry
+  name: (string) @text.title)
+
+(menu
+  name: (string) @text.title)
+
+(source
+  (string) @text.uri @string.special)
 
 (comment) @comment
 
