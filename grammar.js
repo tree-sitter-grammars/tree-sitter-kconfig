@@ -16,7 +16,7 @@ const PREC = {
   UNARY: 5,
 };
 
-module.exports = grammar({
+export default grammar({
   name: 'kconfig',
 
   conflicts: $ => [
