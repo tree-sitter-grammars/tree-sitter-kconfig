@@ -26,11 +26,22 @@ jobs:
         uses: tree-sitter/setup-action/cli@v2
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
-      - name: Set up examples
+      - name: Set up examples (linux)
         if: matrix.os != 'windows-latest'
-        run: |-
-          git clone https://github.com/torvalds/linux            examples/linux  --single-branch --depth=1 --filter=blob:none
-          git clone https://github.com/zephyrproject-rtos/zephyr examples/zephyr --single-branch --depth=1 --filter=blob:none
+        uses: actions/checkout@v7
+        with:
+          repository: torvalds/linux
+          ref: 4bbf9020becbfd8fc2c3da790855b7042fad455b
+          path: examples/linux
+          filter: blob:none
+      - name: Set up examples (zephyr)
+        if: matrix.os != 'windows-latest'
+        uses: actions/checkout@v7
+        with:
+          repository: zephyrproject-rtos/zephyr
+          ref: 27615a7cf17f1b35409ea810138b500d446141fe
+          path: examples/zephyr
+          filter: blob:none
         # TODO: Fix parsing on windows, case-insensitive fs leads to folders named `kconfig` being parsed
       - name: Parse examples
         uses: tree-sitter/parse-action@v5
